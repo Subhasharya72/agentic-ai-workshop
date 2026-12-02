@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Opportunity Radar
 
-## Getting Started
+**Opportunity Radar** helps Indian college students find **currently open** internships, hackathons, competitions, scholarships, fellowships, and open-source programs matched to their profile using live web data.
 
-First, run the development server:
+Powered by **TinyFish** (Search + Fetch APIs) and **Google Gemini** (`@google/genai`), with real-time Server-Sent Events (SSE) progress streaming.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Setup (4 Steps)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2. **Add your API keys to `.env.local`**
+   Copy `.env.example` to `.env.local` (or edit `.env.local` directly) and add your keys:
+   ```env
+   TINYFISH_API_KEY=your_tinyfish_api_key_here
+   GEMINI_API_KEY=your_gemini_api_key_here
+   GEMINI_MODEL=gemini-2.5-flash
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. **Test the 20 trusted sources**
+   ```bash
+   npm run test:sources
+   ```
 
-## Learn More
+4. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000).
 
-To learn more about Next.js, take a look at the following resources:
+## Adding or Removing Sources
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+All 20 trusted sources live in [`config/sources.ts`](config/sources.ts). Each entry has:
+- `name`: Display name
+- `url`: Listing page URL
+- `domain`: Domain used for TinyFish Search filtering
+- `category`: One of `Internships`, `Hackathons`, `Competitions`, `Scholarships`, `Fellowships`, `Open Source`
+- `jsHeavy`: Whether the site relies heavily on client-side rendering
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> **Note:** Sources marked `jsHeavy: true` (such as Hack2skill, DoraHacks, Unstop, Kaggle, and Buddy4Study) may return thin text with the TinyFish Fetch API and are candidates for the TinyFish Agent API in a future version.
